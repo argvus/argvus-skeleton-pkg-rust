@@ -16,8 +16,8 @@
 
 Rust workspace and Arch Linux package skeleton for ARGVUS projects.
 
-[![CI](https://github.com/argvus/skeleton-rs-pkg/actions/workflows/ci.yml/badge.svg)](https://github.com/argvus/skeleton-rs-pkg/actions/workflows/ci.yml)
-[![Release](https://github.com/argvus/skeleton-rs-pkg/actions/workflows/release.yml/badge.svg)](https://github.com/argvus/skeleton-rs-pkg/actions/workflows/release.yml)
+[![CI](https://github.com/argvus/argvus-skeleton-pkg-rust/actions/workflows/ci.yml/badge.svg)](https://github.com/argvus/argvus-skeleton-pkg-rust/actions/workflows/ci.yml)
+[![Release](https://github.com/argvus/argvus-skeleton-pkg-rust/actions/workflows/release.yml/badge.svg)](https://github.com/argvus/argvus-skeleton-pkg-rust/actions/workflows/release.yml)
 [![License](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](LICENSE)
 
 The repository contains a small binary crate, a reusable core crate, local
