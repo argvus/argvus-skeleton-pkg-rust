@@ -7,9 +7,11 @@ package (part of the [ARGVUS](https://gitlab.com/argvus/) organization).
 
 ```text
 packaging/
-  arch/
-    ci/        PKGBUILD used by GitHub Actions (release built from a tag)
-    local/     PKGBUILD used for local builds (from the working tree)
+  archlinux/
+    pkgbuilds/
+      local/   PKGBUILD used for local builds (from the working tree)
+      remote/  PKGBUILD used by GitHub Actions (release built from a tag)
+    src/      Arch Linux filesystem tree for package-owned files
 crates/        Rust workspace crates (core library plus binary)
 tools/
   sh/
@@ -136,8 +138,8 @@ signs without it).
      `${url}/archive/refs/tags/v${pkgver}.tar.gz`).
    - GitLab: adjust `source=` to the format
      `https://gitlab.com/argvus/<pkg>/-/archive/v${pkgver}/<pkg>-v${pkgver}.tar.gz`.
-2. Check versions/metadata in `packaging/arch/local/PKGBUILD` and
-   `packaging/arch/ci/PKGBUILD`.
+2. Check versions/metadata in `packaging/archlinux/pkgbuilds/local/PKGBUILD` and
+   `packaging/archlinux/pkgbuilds/remote/PKGBUILD`.
 3. Generate and commit the changelog (see
    [Changelog](#changelog-changelogmd)).
 4. Create and push the tag:

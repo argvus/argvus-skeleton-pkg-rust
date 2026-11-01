@@ -16,12 +16,12 @@ help:
 	@echo "  make changelog       - regenerate CHANGELOG.md with git-cliff"
 
 lint-shell:
-	@for root in tools packaging/arch/common src; do \
+	@for root in tools packaging/archlinux/common src; do \
 		if [ -d "$$root" ]; then \
 			find "$$root" -type f -name '*.sh' -exec shellcheck -e SC1090 -e SC2034 -e SC2154 {} +; \
 		fi; \
 	done
-	@for root in tools packaging/arch/common src; do \
+	@for root in tools packaging/archlinux/common src; do \
 		if [ -d "$$root" ]; then \
 			find "$$root" -type f -name '*.sh' -exec bash -n {} +; \
 		fi; \
@@ -76,8 +76,8 @@ validate:
 	@sh tools/sh/sync-skeleton.sh --check
 	@shellcheck tools/sh/pkgbuild_local.sh
 	@cargo metadata --locked --no-deps --format-version 1 >/dev/null
-	@cd packaging/arch/ci && makepkg -p PKGBUILD --printsrcinfo >/dev/null
-	@cd packaging/arch/local && makepkg -p PKGBUILD --printsrcinfo >/dev/null
+	@cd packaging/archlinux/pkgbuilds/remote && makepkg -p PKGBUILD --printsrcinfo >/dev/null
+	@cd packaging/archlinux/pkgbuilds/local && makepkg -p PKGBUILD --printsrcinfo >/dev/null
 	@echo "Validation OK"
 
 changelog:

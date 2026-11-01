@@ -9,7 +9,7 @@ ARTIFACTS_DIR="$BUILD_DIR/artifacts"
 DIST_DIR="$BUILD_DIR/dist"
 CARGO_TARGET_CACHE="$BUILD_DIR/cargo-target"
 
-PKGBUILD_DIR="$ROOT_DIR/packaging/arch/local"
+PKGBUILD_DIR="$ROOT_DIR/packaging/archlinux/pkgbuilds/local"
 PKGBUILD="$PKGBUILD_DIR/PKGBUILD"
 
 read -r pkgname pkgver <<<"$(bash -c 'source "$1"; printf "%s %s" "$pkgname" "$pkgver"' bash "$PKGBUILD")"
@@ -28,13 +28,13 @@ tar -czf "$archive" \
   --exclude='./dist' \
   --exclude='./target' \
   --exclude='./tools' \
-  --exclude='./packaging/arch/local/src' \
-  --exclude='./packaging/arch/local/pkg' \
-  --exclude='./packaging/arch/local/PKGBUILD.local' \
-  --exclude='./packaging/arch/local/*.pkg.tar*' \
-  --exclude='./packaging/arch/local/*.tar.gz' \
-  --exclude='./packaging/arch/ci/src' \
-  --exclude='./packaging/arch/ci/pkg' \
+  --exclude='./packaging/archlinux/pkgbuilds/local/src' \
+  --exclude='./packaging/archlinux/pkgbuilds/local/pkg' \
+  --exclude='./packaging/archlinux/pkgbuilds/local/PKGBUILD.local' \
+  --exclude='./packaging/archlinux/pkgbuilds/local/*.pkg.tar*' \
+  --exclude='./packaging/archlinux/pkgbuilds/local/*.tar.gz' \
+  --exclude='./packaging/archlinux/pkgbuilds/remote/src' \
+  --exclude='./packaging/archlinux/pkgbuilds/remote/pkg' \
   --transform "s#^\./#${pkgname}-${pkgver}/#" \
   -C "$ROOT_DIR" .
 

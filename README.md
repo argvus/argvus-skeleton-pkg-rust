@@ -50,9 +50,11 @@ crates/
   core/       reusable application/domain logic
   main/       binary entry point
 packaging/
-  arch/
-    local/    package built from the current working tree
-    ci/       package built from a version tag
+  archlinux/
+    pkgbuilds/
+      local/   package built from the current working tree
+      remote/  package built from a version tag
+    src/       Arch Linux filesystem tree for package-owned files
 tools/sh/     local source archive and makepkg driver
 ```
 
