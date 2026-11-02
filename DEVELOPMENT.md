@@ -63,6 +63,13 @@ What happens:
    packaging reuses Cargo artifacts in `build/cargo-target/`; `make clean`
    removes that cache.
 
+The local package helper passes `--nodeps` to `makepkg`, so runtime `depends`
+are resolved by pacman when installing the package rather than during build.
+Before creating build outputs, it checks declared `makedepends` and
+`checkdepends` with `pacman -T`; those build and test tools must already be
+installed. It never installs dependencies. `make install` uses pacman to
+resolve runtime dependencies from the repositories already configured.
+
 Result:
 
 ```text
