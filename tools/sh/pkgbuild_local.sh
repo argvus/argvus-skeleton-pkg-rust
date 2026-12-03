@@ -77,6 +77,9 @@ export BUILDDIR="$ARTIFACTS_DIR"
 export SRCDEST="$ARTIFACTS_DIR"
 export PKGDEST="$DIST_DIR"
 
+# Let Cargo track source changes in the checkout across package builds.
+export ARGVUS_LOCAL_CARGO_ROOT="$ROOT_DIR"
+
 {
   printf 'export CARGO_TARGET_DIR=%q\n' "$CARGO_TARGET_CACHE"
   cat "$PKGBUILD"

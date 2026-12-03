@@ -41,7 +41,9 @@ make install
 ```
 
 `make build` runs the Rust checks and creates the local package at
-`build/dist/`. It skips runtime dependency resolution, checks that declared
+`build/dist/`. Cargo builds and tests the checkout and reuses compilation
+artifacts in `build/cargo-target/` across runs. The builder skips runtime
+dependency resolution, checks that declared
 `makedepends` and `checkdepends` are already installed, and does not install
 dependencies. `make install` uses pacman to install the package and resolve its
 runtime dependencies from configured repositories. `make rust-build` only

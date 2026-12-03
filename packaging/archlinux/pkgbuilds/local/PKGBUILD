@@ -21,7 +21,7 @@ _cargo_target_dir() {
 }
 
 build() {
-  cd "$(_source_dir)"
+  cd "${ARGVUS_LOCAL_CARGO_ROOT:-$(_source_dir)}" || return 1
   local cargo_target_dir
   cargo_target_dir="$(_cargo_target_dir)"
   export CARGO_TARGET_DIR="$cargo_target_dir"
@@ -29,7 +29,7 @@ build() {
 }
 
 check() {
-  cd "$(_source_dir)"
+  cd "${ARGVUS_LOCAL_CARGO_ROOT:-$(_source_dir)}" || return 1
   local cargo_target_dir
   cargo_target_dir="$(_cargo_target_dir)"
   export CARGO_TARGET_DIR="$cargo_target_dir"
@@ -38,7 +38,7 @@ check() {
 }
 
 package() {
-  cd "$(_source_dir)"
+  cd "$(_source_dir)" || return 1
   local cargo_target_dir
   cargo_target_dir="$(_cargo_target_dir)"
 

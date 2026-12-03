@@ -58,10 +58,10 @@ What happens:
    working tree, excluding VCS data and generated build outputs.
 2. The archive checksum is injected into a temporary `PKGBUILD.local`, which
    is removed automatically when the build finishes.
-3. `makepkg` runs `cargo build --release --locked`, the workspace tests, and
-   the package installation steps with `PKGDEST` set to `build/dist`. Local
-   packaging reuses Cargo artifacts in `build/cargo-target/`; `make clean`
-   removes that cache.
+3. `makepkg` builds and tests the checkout with Cargo, reusing artifacts in
+   `build/cargo-target/`. The package is assembled from the binaries and the
+   extracted source archive and written to `build/dist/`. `make clean` removes
+   the cache.
 
 The local package helper passes `--nodeps` to `makepkg`, so runtime `depends`
 are resolved by pacman when installing the package rather than during build.
