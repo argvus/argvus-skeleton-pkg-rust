@@ -18,12 +18,14 @@ jobs:
     container: archlinux:latest
 
     steps:
-      - name: Checkout source
-        uses: actions/checkout@v7
-
+      # git must be installed before the checkout: without it the action downloads the
+      # sources without .git, and `git diff --check` fails in `make check`.
       - name: Install validation tools
         run: |
           pacman -Syu --noconfirm --needed base-devel cargo git namcap pacman-contrib shellcheck sudo
+
+      - name: Checkout source
+        uses: actions/checkout@v7
 
       - name: Prepare unprivileged build user
         run: |
